@@ -84,6 +84,20 @@ QtObject {
   readonly property color accent: own ? picked : drawn ? Look.now.accent : dark ? accentLight : accentDark
   readonly property color accentText: own ? (picked.r * 0.3 + picked.g * 0.59 + picked.b * 0.11 > 0.45 ? "#101014" : "#ffffff") : drawn ? Look.now.accentInk : dark ? "#000000" : "#ffffff"
 
+  // For programs outside the shell, such as an Oh My Posh prompt: %LOCALAPPDATA%\waku\win11_colors.json
+  readonly property string shared: JSON.stringify({ accent: String(accent), ink: String(accentText), plate: String(backing("#262a38")) }, null, 2) + "\n"
+  onSharedChanged: _sharing.restart()
+  Component.onCompleted: _sharing.restart()
+  property Timer _sharing: Timer {
+    interval: 500                        // while you pick a colour it goes past many
+    onTriggered: root._sharedFile.setText(root.shared)
+  }
+  property FileView _sharedFile: FileView {
+    path: Settings.localFolder + "/win11_colors.json"
+    printErrors: false
+    preload: false
+  }
+
   property Process _palette: Process {
     running: true
     command: ["reg", "query", "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent", "/v", "AccentPalette"]

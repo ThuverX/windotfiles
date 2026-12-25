@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "palette": {
+    "accent": "{{ $c := readFile (printf \"%s/waku/win11_colors.json\" .Env.LOCALAPPDATA) | fromJson }}{{ if $c }}{{ $c.accent | default \"#9db8ff\" }}{{ else }}#9db8ff{{ end }}",
+    "ink": "{{ $c := readFile (printf \"%s/waku/win11_colors.json\" .Env.LOCALAPPDATA) | fromJson }}{{ if $c }}{{ $c.ink | default \"#101014\" }}{{ else }}#101014{{ end }}",
+    "plate": "{{ $c := readFile (printf \"%s/waku/win11_colors.json\" .Env.LOCALAPPDATA) | fromJson }}{{ if $c }}{{ $c.plate | default \"#262a38\" }}{{ else }}#262a38{{ end }}"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "path",
+          "style": "diamond",
+          "foreground": "p:ink",
+          "background": "p:accent",
+          "template": "<b>{{ .Path }}</b>",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 3,
+            "folder_separator_icon": " / ",
+            "folder_icon": "..",
+            "home_icon": "~"
+          },
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4"
+        },
+        {
+          "type": "git",
+          "style": "diamond",
+          "foreground": "#ffffff",
+          "background": "p:plate",
+          "template": "{{ .HEAD }}{{ if or .Working.Changed .Staging.Changed }}<p:accent> \u2022</>{{ end }}{{ if gt .Ahead 0 }} \u2191{{ .Ahead }}{{ end }}{{ if gt .Behind 0 }} \u2193{{ .Behind }}{{ end }}",
+          "options": {
+            "fetch_status": true,
+            "branch_icon": "\ue0a0 ",
+            "commit_icon": "@",
+            "tag_icon": "",
+            "rebase_icon": "rebase ",
+            "merge_icon": "merge "
+          },
+          "leading_diamond": " \ue0b6",
+          "trailing_diamond": "\ue0b4"
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#9a9da8",
+          "template": "  {{ .FormattedMs }}",
+          "options": {
+            "threshold": 2000,
+            "style": "round"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:accent",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#ff99a4{{ end }}"
+          ],
+          "template": "\u203a"
+        }
+      ]
+    }
+  ]
+}
