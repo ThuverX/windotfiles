@@ -1,0 +1,22 @@
+module waku.services
+singleton AppsService 1.0 AppsService.qml
+singleton ControlCenter 1.0 ControlCenter.qml
+singleton AudioOutput 1.0 AudioOutput.qml
+singleton AudioInput 1.0 AudioInput.qml
+singleton Network 1.0 Network.qml
+singleton Bluetooth 1.0 Bluetooth.qml
+singleton NotificationFeed 1.0 NotificationFeed.qml
+singleton Notifications 1.0 Notifications.qml
+singleton Shell 1.0 Shell.qml
+singleton Tiling 1.0 Tiling.qml
+singleton TaskbarService 1.0 TaskbarService.qml
+singleton Systray 1.0 Systray.qml
+Battery 1.0 Battery.qml
+TrayPins 1.0 TrayPins.qml
+TaskbarModel 1.0 TaskbarModel.qml
+singleton Media 1.0 Media.qml
+Cpu 1.0 Cpu.qml
+Memory 1.0 Memory.qml
+singleton AudioStreams 1.0 AudioStreams.qml
+singleton Wallpapers 1.0 Wallpapers.qml
+singleton ColorScheme 1.0 ColorScheme.qml

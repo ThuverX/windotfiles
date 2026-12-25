@@ -1,0 +1,29 @@
+{
+  "accent": "wallpaper",
+  "allMonitors": false,
+  "backing": "analogous",
+  "barLook": "deck",
+  "centered": {
+    "axis": true,
+    "cover": true,
+    "deck": true
+  },
+  "clockLook": "drift",
+  "clockRolls": false,
+  "look": "axis",
+  "middleCloses": false,
+  "motion": "expressive",
+  "own": [
+    "sizes",
+    "looks",
+    "motion",
+    "bar"
+  ],
+  "panelGap": true,
+  "seeThrough": 0.75,
+  "size": 0,
+  "speed": 1,
+  "startMark": "deck",
+  "textScale": 1,
+  "trayLook": "drift"
+}

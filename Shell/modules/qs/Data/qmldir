@@ -1,0 +1,22 @@
+module qs.Data
+singleton Answers 1.0 Answers.qml
+singleton Apps 1.0 Apps.qml
+singleton Controls 1.0 Controls.qml
+singleton Engine 1.0 Engine.qml
+singleton Files 1.0 Files.qml
+FolderDialog 1.0 FolderDialog.qml
+singleton Folders 1.0 Folders.qml
+singleton Helper 1.0 Helper.qml
+singleton Notices 1.0 Notices.qml
+singleton Phone 1.0 Phone.qml
+singleton Pings 1.0 Pings.qml
+singleton Pins 1.0 Pins.qml
+singleton Player 1.0 Player.qml
+singleton Power 1.0 Power.qml
+singleton Recent 1.0 Recent.qml
+singleton Starter 1.0 Starter.qml
+singleton TaskPins 1.0 TaskPins.qml
+singleton Version 1.0 Version.qml
+singleton WallColor 1.0 WallColor.qml
+singleton Walls 1.0 Walls.qml
+singleton Web 1.0 Web.qml

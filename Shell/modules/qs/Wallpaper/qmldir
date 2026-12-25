@@ -1,0 +1,6 @@
+module qs.Wallpaper
+WallBar 1.0 WallBar.qml
+WallCard 1.0 WallCard.qml
+WallPicker 1.0 WallPicker.qml
+WallShelf 1.0 WallShelf.qml
+WallStage 1.0 WallStage.qml

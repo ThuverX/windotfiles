@@ -1,0 +1,16 @@
+module waku
+ShellRoot 1.0 ShellRoot.qml
+PanelWindow 1.0 PanelWindow.qml
+Variants 1.0 Variants.qml
+SystemClock 1.0 SystemClock.qml
+WindowThumbnail 1.0 WindowThumbnail.qml
+Tooltip 1.0 Tooltip.qml
+singleton Desk 1.0 Desk.qml
+singleton ScreenList 1.0 ScreenList.qml
+Backdrop 1.0 Backdrop.qml
+WlrLayer 1.0 WlrLayer.qml
+ExclusionMode 1.0 ExclusionMode.qml
+WlrKeyboardFocus 1.0 WlrKeyboardFocus.qml
+ExampleWindow 1.0 ExampleWindow.qml
+IpcHandler 1.0 IpcHandler.qml
+singleton Thumbnails 1.0 Thumbnails.qml

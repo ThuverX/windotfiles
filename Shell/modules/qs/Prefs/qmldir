@@ -1,0 +1,10 @@
+module qs.Prefs
+Chips 1.0 Chips.qml
+Choice 1.0 Choice.qml
+Heading 1.0 Heading.qml
+Level 1.0 Level.qml
+Line 1.0 Line.qml
+Option 1.0 Option.qml
+Page 1.0 Page.qml
+SettingsFlyout 1.0 SettingsFlyout.qml
+Switch 1.0 Switch.qml

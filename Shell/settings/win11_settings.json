@@ -1,0 +1,30 @@
+{
+  "accent": "wallpaper",
+  "allMonitors": false,
+  "backing": "analogous",
+  "barLook": "deck",
+  "centered": {
+    "axis": true,
+    "cover": true,
+    "deck": true
+  },
+  "clockLook": "drift",
+  "clockRolls": false,
+  "hours": "windows",
+  "look": "axis",
+  "middleCloses": false,
+  "motion": "expressive",
+  "panelGap": true,
+  "phone": true,
+  "player": "poster",
+  "seconds": false,
+  "seeThrough": 0.75,
+  "size": 0,
+  "speed": 1,
+  "startMark": "deck",
+  "textScale": 1,
+  "trayLook": "drift",
+  "wakuVersions": {
+    "THUVERX": "0.13.4.0"
+  }
+}

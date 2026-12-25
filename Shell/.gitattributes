@@ -1,0 +1,3 @@
+# The shell writes these itself, always with the same line ends; git should not change them back and forth.
+settings/** text eol=lf
+*.qsb binary

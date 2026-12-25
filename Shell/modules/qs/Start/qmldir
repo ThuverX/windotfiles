@@ -1,0 +1,10 @@
+module qs.Start
+AppRow 1.0 AppRow.qml
+AppTile 1.0 AppTile.qml
+ChosenCard 1.0 ChosenCard.qml
+EntryIcon 1.0 EntryIcon.qml
+Hits 1.0 Hits.qml
+RecentRow 1.0 RecentRow.qml
+StartBase 1.0 StartBase.qml
+StartField 1.0 StartField.qml
+FrameTest 1.0 FrameTest.qml

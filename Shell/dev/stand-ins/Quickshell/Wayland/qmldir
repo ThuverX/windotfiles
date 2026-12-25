@@ -1,0 +1,2 @@
+module Quickshell.Wayland
+IdleInhibitor 1.0 IdleInhibitor.qml

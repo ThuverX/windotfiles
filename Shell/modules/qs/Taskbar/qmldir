@@ -1,0 +1,20 @@
+module qs.Taskbar
+AppButton 1.0 AppButton.qml
+AppMenu 1.0 AppMenu.qml
+AppStrip 1.0 AppStrip.qml
+BarMenus 1.0 BarMenus.qml
+ClockFace 1.0 ClockFace.qml
+DayLine 1.0 DayLine.qml
+EdgeStrip 1.0 EdgeStrip.qml
+MusicChip 1.0 MusicChip.qml
+Ping 1.0 Ping.qml
+PinKeeper 1.0 PinKeeper.qml
+Previews 1.0 Previews.qml
+SearchBox 1.0 SearchBox.qml
+StartLogo 1.0 StartLogo.qml
+StartMark 1.0 StartMark.qml
+TabButton 1.0 TabButton.qml
+TaskbarItem 1.0 TaskbarItem.qml
+TaskbarWindow 1.0 TaskbarWindow.qml
+TrayArea 1.0 TrayArea.qml
+TrayIcon 1.0 TrayIcon.qml

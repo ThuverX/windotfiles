@@ -1,0 +1,12 @@
+module qs.Players
+CardPlayer 1.0 CardPlayer.qml
+CassettePlayer 1.0 CassettePlayer.qml
+CompactPlayer 1.0 CompactPlayer.qml
+CoverPlayer 1.0 CoverPlayer.qml
+DisplayPlayer 1.0 DisplayPlayer.qml
+PlayerApp 1.0 PlayerApp.qml
+PlayerMotor 1.0 PlayerMotor.qml
+PlayerRow 1.0 PlayerRow.qml
+PlayerStyle 1.0 PlayerStyle.qml
+PosterPlayer 1.0 PosterPlayer.qml
+RecordPlayer 1.0 RecordPlayer.qml

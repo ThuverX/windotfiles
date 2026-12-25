@@ -1,0 +1,14 @@
+module qs.Flyouts
+Flyout 1.0 Flyout.qml
+MenuWindow 1.0 MenuWindow.qml
+PhonePanel 1.0 PhonePanel.qml
+PictureCard 1.0 PictureCard.qml
+QuickSettings 1.0 QuickSettings.qml
+QuickTile 1.0 QuickTile.qml
+CalendarFlyout 1.0 CalendarFlyout.qml
+MusicFlyout 1.0 MusicFlyout.qml
+MonthGrid 1.0 MonthGrid.qml
+TrayFlyout 1.0 TrayFlyout.qml
+LooksFlyout 1.0 LooksFlyout.qml
+LookCard 1.0 LookCard.qml
+NoticeWindow 1.0 NoticeWindow.qml
