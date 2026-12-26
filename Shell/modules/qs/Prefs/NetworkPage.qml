@@ -45,7 +45,7 @@ Page {
   }
 
   Heading {
-    text: S.Network.kind === "ethernet" ? "Ethernet, connected" : "Wi-Fi"
+    text: S.Network.kind === "ethernet" ? "Ethernet (connected)" : "Wi-Fi"
   }
   Option {
     visible: S.Network.wifiAvailable
@@ -149,7 +149,7 @@ Page {
       spacing: 14
       NButton {
         enabled: S.Bluetooth.radioOn && !S.Bluetooth.scanning
-        text: "Find devices"
+        text: "Search for devices"
         onClicked: S.Bluetooth.scan()
       }
       NToggle {

@@ -20,8 +20,8 @@ Flow {
       readonly property bool shown: !Settings[root.key].includes(info.name)
       width: label.implicitWidth + 52
       height: 36
-      colorIdle: shown ? Color.accent : "#14ffffff"
-      colorHover: shown ? Qt.lighter(Color.accent, 1.08) : "#1fffffff"
+      colorIdle: shown ? Color.accent : Color.over("#14ffffff")
+      colorHover: shown ? Qt.lighter(Color.accent, 1.08) : Color.over("#1fffffff")
       onClicked: Settings.hide(root.key, info.name, shown)
       NIcon {
         x: 12

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick 6.10
 import qs.Commons
 
-// The rows of a Windows menu. `model` is a list of { text, icon, action, enabled, separator, checked }.
+// The rows of a Windows menu. `model` is a list of { text, icon, action, enabled, separator, checked, danger }.
 Item {
   id: root
   property var model: []
@@ -78,12 +78,14 @@ Item {
             height: parent.height
             icon: root.checkable ? (cell.modelData.checked ? "check" : "") : (cell.modelData.icon ?? "")
             pointSize: Style.fontSizeL
+            color: cell.modelData.danger ? Color.error : Color.text
           }
           NText {
             x: 40
             height: parent.height
             width: parent.width - 52
             text: cell.modelData.text ?? ""
+            color: cell.modelData.danger ? Color.error : Color.text
             pointSize: Style.fontSizeS
           }
         }

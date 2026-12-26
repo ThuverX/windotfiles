@@ -20,10 +20,12 @@
     "bar"
   ],
   "panelGap": true,
+  "powerMenu": "half",
   "seeThrough": 0.75,
   "size": 0,
   "speed": 1,
   "startMark": "deck",
   "textScale": 1,
+  "theme": "system",
   "trayLook": "drift"
 }

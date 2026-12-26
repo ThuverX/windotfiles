@@ -1,0 +1,20 @@
+module qs.PowerMenu
+PowerFull 1.0 PowerFull.qml
+PowerMenu 1.0 PowerMenu.qml
+PowerTile 1.0 PowerTile.qml
+PowerDepartures 1.0 PowerDepartures.qml
+FlapCell 1.0 FlapCell.qml
+PowerSunset 1.0 PowerSunset.qml
+PowerSwitches 1.0 PowerSwitches.qml
+PowerSymbol 1.0 PowerSymbol.qml
+PowerTerminal 1.0 PowerTerminal.qml
+PowerWarning 1.0 PowerWarning.qml
+PowerBar 1.0 PowerBar.qml
+PowerCorner 1.0 PowerCorner.qml
+PowerDrop 1.0 PowerDrop.qml
+PowerPanel 1.0 PowerPanel.qml
+PowerQuestion 1.0 PowerQuestion.qml
+PowerWelcome 1.0 PowerWelcome.qml
+PowerWindows 1.0 PowerWindows.qml
+PowerMosaic 1.0 PowerMosaic.qml
+PowerHalf 1.0 PowerHalf.qml

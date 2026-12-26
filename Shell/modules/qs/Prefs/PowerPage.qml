@@ -19,7 +19,7 @@ Page {
   Option {
     visible: Power.available
     text: Power.text
-    sub: Power.battery.healthSupported ? "It holds " + Math.round(Power.battery.healthPercentage) + "% of what it did when it was new" : ""
+    sub: Power.battery.healthSupported ? "Battery health: " + Math.round(Power.battery.healthPercentage) + "%" : ""
     NIcon {
       icon: Power.icon
       pointSize: 18
@@ -28,19 +28,19 @@ Page {
   }
   Switch {
     visible: Power.available
-    text: "Percentage on the taskbar"
+    text: "Show percentage on the taskbar"
     key: "batteryNumber"
   }
   Switch {
     visible: Power.available
-    text: "Warn when it gets low"
-    sub: "At 20, 10 and 5%"
+    text: "Low battery notifications"
+    sub: "Shown at 20%, 10% and 5%"
     key: "batteryWarns"
   }
   Switch {
     visible: Power.available
-    text: "Save power when it is not plugged in"
-    sub: "Expressive animations are normal ones then, and icons stay still"
+    text: "Reduce animations on battery power"
+    sub: "Uses the Normal animation level and turns off animated icons"
     key: "batterySaves"
   }
   Heading {
@@ -48,7 +48,7 @@ Page {
   }
   Option {
     text: "Keep awake"
-    sub: "No sleep and no dark screen, until you turn it off or the shell stops"
+    sub: "Prevents sleep and keeps the display on until you turn this off or restart the shell"
     NToggle {
       checked: Controls.awake
       onToggled: on => Controls.awake = on
@@ -79,20 +79,20 @@ Page {
       text: modelData.name
       on: modelData.active
       sub: on ? "In use" : ""
-      does: on ? "" : "Use this one"
+      does: on ? "" : "Select"
       onClicked: if (!on)
         S.ControlCenter.setPowerPlan(modelData.id)
     }
   }
   Option {
-    text: "When the screen goes dark and the PC sleeps"
+    text: "Screen and sleep timeouts"
     NButton {
       text: "Open in Windows"
       onClicked: root.windows("powersleep")
     }
   }
   Heading {
-    text: "Screen"
+    text: "Display"
   }
   Level {
     visible: S.ControlCenter.brightnessAvailable
@@ -114,7 +114,7 @@ Page {
     }
   }
   Option {
-    text: "Resolution, scale and order of screens"
+    text: "Resolution, scale and arrangement"
     NButton {
       text: "Open in Windows"
       onClicked: root.windows("display")

@@ -8,6 +8,7 @@ QtObject {
   property string key: ""
   property string label: ""
   property string start: ""            // its Start menu, a file under qs/Looks
+  property bool night: false           // dark in light mode too, because it is made of album art
   // ---- the taskbar
   property string barAs: ""            // the key of the look whose taskbar this is; "" for its own
   property int bar: 48                 // height

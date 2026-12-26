@@ -50,8 +50,8 @@ Item {
     anchors.rightMargin: 1
     radius: 0
     active: root.model.active || root.model.flashing || Starter.starting[root.model.uniqueId] === true
-    colorHover: "#12ffffff"
-    colorActive: root.model.flashing ? "#55e81123" : "#20ffffff"
+    colorHover: Color.over("#12ffffff")
+    colorActive: root.model.flashing ? "#55e81123" : Color.over("#20ffffff")
     onClicked: root.clicked()
     onRightClicked: root.rightClicked()
     onMiddleClicked: root.middleClicked()

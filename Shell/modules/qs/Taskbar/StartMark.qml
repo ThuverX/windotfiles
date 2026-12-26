@@ -26,13 +26,43 @@ Item {
     id: loader
     anchors.centerIn: parent
     sourceComponent: ({
-        logo: logoMark, panes: panesMark, drift: driftMark, deck: deckMark, grid: gridMark, orbit: orbitMark, moon: moonMark, spark: sparkMark,
+        kade: kadeMark, logo: logoMark, panes: panesMark, drift: driftMark, deck: deckMark, grid: gridMark, orbit: orbitMark, moon: moonMark, spark: sparkMark,
         diamond: diamondMark, bars: barsMark, stream: streamMark, arrow: arrowMark, cover: coverMark, keys: keysMark, cross: crossMark, index: indexMark
       })[root.mark] ?? logoMark
   }
   Component {
     id: logoMark
     StartLogo {}
+  }
+  // The e of the wordmark: the upper part floats on the waterline and bobs up
+  Component {
+    id: kadeMark
+    Item {
+      implicitWidth: 24
+      implicitHeight: 24
+      Shape {
+        width: 24
+        height: 24
+        preferredRendererType: Shape.CurveRenderer
+        y: root.open ? -2 : root.hot ? -1 : 0
+        Behavior on y { Ease {} }
+        ShapePath {
+          strokeWidth: -1
+          fillColor: root.ink
+          PathSvg { path: "M1.24 14.3A11 11 0 1 1 22.76 14.3Z" }
+        }
+      }
+      Shape {
+        width: 24
+        height: 24
+        preferredRendererType: Shape.CurveRenderer
+        ShapePath {
+          strokeWidth: -1
+          fillColor: root.tint
+          PathSvg { path: "M1.96 16.5H17.72L20.36 19.14A11 11 0 0 1 1.96 16.5Z" }
+        }
+      }
+    }
   }
   // The Windows logo in one colour; the panes close up
   Component {

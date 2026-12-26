@@ -9,6 +9,5 @@ CalendarFlyout 1.0 CalendarFlyout.qml
 MusicFlyout 1.0 MusicFlyout.qml
 MonthGrid 1.0 MonthGrid.qml
 TrayFlyout 1.0 TrayFlyout.qml
-LooksFlyout 1.0 LooksFlyout.qml
-LookCard 1.0 LookCard.qml
 NoticeWindow 1.0 NoticeWindow.qml
+LevelWindow 1.0 LevelWindow.qml

@@ -222,13 +222,14 @@ PanelWindow {
           easing.bezierCurve: Style.decelerate
         }
       }
-      // Dark enough to read on any picture
+      // Enough of it to read on any picture
+      readonly property color shade: Color.dark ? "#000000" : "#ffffff"
       Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-          GradientStop { position: 0; color: "#00000000" }
-          GradientStop { position: 0.3; color: "#80000000" }
-          GradientStop { position: 1; color: "#e0000000" }
+          GradientStop { position: 0; color: Qt.alpha(panel.shade, 0) }
+          GradientStop { position: 0.3; color: Qt.alpha(panel.shade, 0.502) }
+          GradientStop { position: 1; color: Qt.alpha(panel.shade, 0.878) }
         }
       }
       WallShelf {
@@ -266,6 +267,7 @@ PanelWindow {
       visible: root.keeping && root.chosen !== null && root.chosen.moving && !hold.running
       text: "Starting Wallpaper Engine\u2026"
       style: Text.Outline
+      color: "#ffffff"
       styleColor: "#60000000"
     }
 

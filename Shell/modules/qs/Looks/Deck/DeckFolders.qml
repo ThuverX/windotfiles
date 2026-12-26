@@ -24,8 +24,8 @@ Grid {
       NPlate {
         id: face
         anchors.fill: parent
-        colorIdle: "#12ffffff"
-        colorHover: "#1fffffff"
+        colorIdle: Color.over("#12ffffff")
+        colorHover: Color.over("#1fffffff")
         onClicked: Folders.open(folder.modelData)
         onHoveringChanged: root.start.hint = hovering ? "OPEN " + folder.modelData.text.toUpperCase() : ""
         NIcon {

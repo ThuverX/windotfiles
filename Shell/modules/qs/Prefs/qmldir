@@ -8,3 +8,6 @@ Option 1.0 Option.qml
 Page 1.0 Page.qml
 SettingsFlyout 1.0 SettingsFlyout.qml
 Switch 1.0 Switch.qml
+GeneralLook 1.0 GeneralLook.qml
+StartLook 1.0 StartLook.qml
+Styles 1.0 Styles.qml

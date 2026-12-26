@@ -60,8 +60,8 @@ Item {
       width: 56
       height: 38
       enabled: root.roomForMore || root.expanded
-      colorIdle: "#24ffffff"
-      colorHover: "#38ffffff"
+      colorIdle: Color.over("#24ffffff")
+      colorHover: Color.over("#38ffffff")
       onClicked: root.expand()
       NIcon {
         anchors.centerIn: parent
@@ -81,7 +81,7 @@ Item {
       width: 240
       height: 38
       radius: Style.control + 2
-      color: "#24ffffff"
+      color: Color.over("#24ffffff")
       NIcon {
         x: 12
         height: parent.height

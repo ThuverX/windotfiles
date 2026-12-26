@@ -1,8 +1,8 @@
-"""Checks the whole shell. Run it after every change; it takes about a minute.
+"""Checks the whole shell. Run it after every change. With the unit tests it takes about half an hour; lint and scripts take seconds.
 
     pip install pyside6
     python dev/check.py           all of it
-    python dev/check.py logic     one part: lint, logic, scripts or shell
+    python dev/check.py units     one part: lint, units, scripts or shell
 
 It ends with "All good", or with a list of what is wrong.
 """
@@ -59,144 +59,13 @@ def check_lint() -> None:
                 problems.append(f"lint: {name} is missing from {listing.relative_to(PROJECT)}")
 
 
-# ---------------------------------------------------------------- logic
-def check_logic() -> None:
-    from PySide6.QtCore import QCoreApplication
-    from PySide6.QtQml import QJSEngine
-
-    app = QCoreApplication.instance() or QCoreApplication([])
-    engine = QJSEngine()
-
-    def load(name: str) -> None:
-        source = (PROJECT / "modules/qs/Data" / name).read_text(encoding="utf-8").replace(".pragma library", "")
-        source = re.sub(r"^const ", "var ", source, flags=re.M)      # or the tests cannot see them
-        result = engine.evaluate(source, name)
-        if result.isError():
-            problems.append(f"logic: {name}: {result.toString()}")
-
-    def ask(code: str):
-        return json.loads(engine.evaluate(f"JSON.stringify({code}) ?? 'null'").toString())
-
-    load("Finder.js")
-    sums = {
-        "12*8": "96", "1+2*3": "7", "(1+2)*3": "9", "2^3^2": "512", "-2^2": "-4", "10%": None, "50*10%": "5",
-        "0,1+0,2": "0.3", "=5": "5", "6/0": None, "3 x 4": "12", "7-": None, "(2": None,
-        "2024-12-25": None, "1/2/2024": None, "7": None, "notepad": None, "": None,
-    }
-    for text, answer in sums.items():
-        expect(f"logic: sum {text!r}", ask(f"sum({json.dumps(text)})"), answer)
-    pages = {"wallpaper": "shell:picker", "week numbers": "shell:clock", "taskbar": "shell:taskbar", "night": "nightlight", "accent": "shell"}
-    for text, page in pages.items():
-        found = ask(f"settings({json.dumps(text)}).map(p => p.page)")
-        expect(f"logic: the first settings page for {text!r}", found[0] if found else None, page)
-    expect("logic: nonsense finds no page", ask("settings('qqq')"), [])
-
-    load("PhoneCard.js")
-    link = {"type": "Action.OpenUrl", "url": "ms-phone:messages"}
-    words = lambda *texts: [{"type": "TextBlock", "text": text} for text in texts]
-    card = {"speak": "私の - Pixel - PC に接続しました", "backgroundImage": {"url": "ms-appdata:///local/wall.png"}, "body": [
-        {"type": "Image", "url": "ms-appx:///b.png", "tooltip": "バッテリー 残量 55%"},
-        {"type": "Column", "selectAction": link, "items": words("メッセージ")},
-        {"type": "Container", "selectAction": {**link, "url": "ms-phone:photos/1"}, "items": [{"type": "Image", "url": "ms-appdata:///local/a b/1.jpg"}, *words("New", "photo")]},
-        {"type": "Container", "selectAction": {**link, "url": "file:///C:/Windows/calc.exe"}, "items": words("Calls")},
-        {"type": "Container", "isVisible": False, "selectAction": link, "items": words("Not", "shown")},
-        {"type": "Container", "selectAction": {**link, "url": "ms-phone:remoting?notificationId=1"}, "items": words("Bank")},
-    ]}
-    found = ask(f"read({json.dumps(json.dumps(card))}, 'C:\\\\Phone')")
-    expect("logic: the phone's name and battery", (found["name"], found["connected"], found["battery"]), ("私の - Pixel", True, 55))
-    expect("logic: ways into Phone Link", found["links"], {"messages": "ms-phone:messages"})
-    expect("logic: what happened on the phone", [(event["title"], event["picture"]) for event in found["recent"]], [("New", "file:///C:/Phone/a b/1.jpg")])
-    expect("logic: what the card is drawn on", found["wallpaper"], "file:///C:/Phone/wall.png")
-    pair = {"type": "ImageSet", "images": [{"type": "Image", "url": "data:image/png;base64,iVBORicon"}, {"type": "Image", "url": "data:image/png;base64,/9j/logo"}]}
-    drawn = {**card, "body": [{"type": "Column", "selectAction": {**link, "url": "ms-phone:remoting"}, "items": [pair]}, *card["body"]]}
-    expect("logic: the wallpaper on the small phone", ask(f"read({json.dumps(json.dumps(drawn))}, '').wallpaper"), "data:image/png;base64,/9j/logo")
-    for gone in ({**card, "speak": "Pixel - Disconnected"}, {**card, "body": card["body"][1:]}):
-        expect("logic: a phone that is away", ask(f"read({json.dumps(json.dumps(gone))}, '').connected"), False)
-    for odd in ("{}", "[]", '{"body": null, "speak": 3}', '{"body": [null, 1, {"selectAction": {}, "items": "x"}]}'):
-        expect(f"logic: the card {odd}", ask(f"read({json.dumps(odd)}, '').links"), {})
-
-    load("Answers.js")
-    answers = {"5 mi": "8.04672", "72 F": "22.2222", "72 f in c": "22.2222", "10 in to cm": "25.4", "10 in cm": "25.4", "2,5 kg to lb": "5.51156", "100 km/h in mph": "62.1371", "1.5 GB in MB": "1500",
-               "6'": "1.8288", "0 c in f": "32", "-40 c in f": "-40", "3 h in min": "180", "20 m2 in ft2": "215.278", "1.000,5 g in kg": "1.0005", "5 mi in kg": None, "5": None, "7 zip": None, "3 d": None,
-               "2 g": None, "notepad": None, "10 cm": None, "5 mi to": None, "": None}
-    for text, wanted in answers.items():
-        expect(f"logic: units, {text!r}", (ask(f"units({json.dumps(text)})") or {}).get("copy"), wanted)
-    check_clocks(ask)
-
-    load("WebWords.js")
-    addresses = {"github.com": "https://github.com", "github.com/a?b=c": "https://github.com/a?b=c", "http://nas:5000/x": "http://nas:5000/x", "localhost:3000": "http://localhost:3000",
-                 "notes.txt": "", "photoshop.exe": "", "c:": "", "steam": "", "a b.com": "", "1.5": "", "file:///c:/x": "", "javascript:alert(1)": "", "": ""}
-    for text, wanted in addresses.items():
-        expect(f"logic: the address in {text!r}", ask(f"address({json.dumps(text)})"), wanted)
-    may = {"steam": True, "caf\u00e9 & bar": True, "s": False, "12*8": False, "C:\\Users\\me": False, "\\\\nas\\x": False, "me@example.com": False, "https://x.y/z": False, "github.com": False, "a" * 200: False}
-    for text, wanted in may.items():
-        expect(f"logic: whether a search engine may see {text[:20]!r}", ask(f"mayAsk({json.dumps(text)})"), wanted)
-    for odd in ("", "null", "{}", "[1]", '["a", "b"]', "<html>"):
-        expect(f"logic: suggestions in {odd!r}", ask(f"read({json.dumps(odd)})"), [])
-    expect("logic: suggestions", ask("""read('["a", ["b", 3, "", "c"], [], {}]')"""), ["b", "c"])
-    rows = lambda text, engine, list_, room=9: ask(f"rows({json.dumps(text)}, engines[{engine}], 'nl', {{ words: split({json.dumps(text)}).words, list: {json.dumps(list_)} }}, {room}).map(r => [r.name, r.url])")
-    expect("logic: the search itself, then suggestions", rows("a&b", 0, ["A&B", "a&b c", "a&b c"]),
-           [["Search Google for \u201ca&b\u201d", "https://www.google.com/search?q=a%26b"], ["a&b c", "https://www.google.com/search?q=a%26b%20c"]])
-    expect("logic: a site that was named", rows("YT lofi", 2, ["lofi girl"], 3)[0::2], [["YouTube: lofi", "https://www.youtube.com/results?search_query=lofi"], ["lofi girl", "https://www.youtube.com/results?search_query=lofi%20girl"]])
-    expect("logic: maps and pictures are of the engine you chose", [rows(f"{word} x", engine, [])[0][0] for word in ("maps", "img") for engine in range(3)],
-           ["Google Maps: x", "Bing Maps: x", "DuckDuckGo Maps: x", "Google Images: x", "Bing Images: x", "DuckDuckGo Images: x"])
-    expect("logic: Wikipedia in your language", rows("w fiets", 0, [])[0][1], "https://nl.wikipedia.org/w/index.php?search=fiets")
-
-    load("../Commons/Merge.js")
-    base = {"a": 1, "b": 2, "gone": 3, "list": [1, 2, 3], "both": [1]}
-    mine = {"a": 9, "b": 2, "gone": 3, "list": [1, 2, 3], "both": [1, 5]}
-    theirs = {"a": 1, "b": 7, "list": [3, 1], "both": [1, 6], "new": True}
-    expect("logic: two devices changed the settings", ask(f"merge({json.dumps(base)}, {json.dumps(mine)}, {json.dumps(theirs)})"), {"a": 9, "b": 7, "list": [3, 1], "both": [1, 5, 6], "new": True})
-    text = '{\n' + conflict('  "ids": [\n    "x",\n    "y"\n  ],\n', '  "ids": [\n    "x",\n    "z"\n  ],\n  "view": "list",\n') + '  "z": 1\n}\n'
-    expect("logic: a file git could not merge", ask(f"read({json.dumps(text)})"), {"values": {"ids": ["x", "y", "z"], "view": "list", "z": 1}, "conflict": True})
-    expect("logic: the same with Windows' line ends", ask(f"read({json.dumps(text.replace(chr(10), chr(13) + chr(10)))}).values.ids"), ["x", "y", "z"])
-    for odd in ("", "{", "[]", "null", "3", "<<<<<<< HEAD\n{\n"):
-        expect(f"logic: the settings file {odd!r}", ask(f"read({json.dumps(odd)})"), None)
-    load("PinList.js")
-    pins = lambda names: json.dumps([{"id": "path:" + name, "shortcut": "", "entry": ""} for name in names.split()])
-    joined = lambda *lists: " ".join(pin["id"][5:] for pin in ask(f"join({', '.join(map(pins, lists))})"))
-    # The shared list, what is pinned here, and what was before
-    expect("logic: a pin of an app that is only elsewhere stays in its place", joined("A B C D", "A C D", "A C D"), "A B C D")
-    expect("logic: also when you move the others", joined("A B C D", "D A C", "A C D"), "D A B C")
-    expect("logic: unpinning takes it off the list", joined("A B C", "A C", "A B C"), "A C")
-    expect("logic: a new pin goes on it", joined("A B", "A N", "A"), "A B N")
-    expect("logic: the last one unpinned", joined("A B", "", "A B"), "")
-    pin = lambda name, shortcut, entry: {"id": name, "shortcut": shortcut, "entry": entry}
-    alike = lambda a, b: ask(f"same({json.dumps(a)}, {json.dumps(b)})")
-    expect("logic: one app on two devices", [alike(pin("path:D:/s.exe", "", "Steam/Steam"), other) for other in (
-        pin("path:C:/s.exe", "", "Steam/Steam"), pin("path:C:/s.exe", "C:\\\\User Pinned\\\\Steam.lnk", ""), pin("path:C:/s.exe", "", ""), pin("aumid:x", "", "Steam/Steam Support"))], [True, True, False, False])
-    expect("logic: the order of the list", ask(f"order({pins('C B A')}, {pins('A X C')})"), ["path:C", "path:A", "path:X"])
-
-    load("Categories.js")
-    names = ["Discord", "WhatsApp", "Telegram", "Steam", "Xbox", "Minecraft Launcher", "Something Else"]
-    apps = json.dumps([{"name": name} for name in names])
-    groups = {group["label"]: len(group["apps"]) for group in ask(f"group({apps})")}
-    expect("logic: categories", groups, {"Games": 3, "Social": 3, "Other": 1})
-    expect("logic: every app is under a letter", ask(f"letters({apps}).reduce((n, group) => n + group.apps.length, 0)"), len(names))
-    del app
-
-
-def check_clocks(ask) -> None:
-    """The time elsewhere against the real tables, every six hours for three years."""
-    from datetime import datetime, timedelta, timezone
-    from zoneinfo import ZoneInfo
-
-    zones = {"london": "Europe/London", "amsterdam": "Europe/Amsterdam", "athens": "Europe/Athens", "istanbul": "Europe/Istanbul", "dubai": "Asia/Dubai", "india": "Asia/Kolkata", "bangkok": "Asia/Bangkok",
-             "singapore": "Asia/Singapore", "tokyo": "Asia/Tokyo", "adelaide": "Australia/Adelaide", "brisbane": "Australia/Brisbane", "sydney": "Australia/Sydney", "auckland": "Pacific/Auckland",
-             "sao paulo": "America/Sao_Paulo", "lima": "America/Lima", "new york": "America/New_York", "mexico city": "America/Mexico_City", "chicago": "America/Chicago", "denver": "America/Denver",
-             "phoenix": "America/Phoenix", "los angeles": "America/Los_Angeles", "anchorage": "America/Anchorage", "honolulu": "Pacific/Honolulu", "johannesburg": "Africa/Johannesburg", "utc": "UTC"}
-    moments = [datetime(2026, 1, 1, tzinfo=timezone.utc) + timedelta(hours=6 * step) for step in range(4 * 365 * 3)]
-    stamps = json.dumps([int(moment.timestamp() * 1000) for moment in moments])
-    for name, zone in zones.items():
-        wanted = [int(moment.astimezone(ZoneInfo(zone)).utcoffset().total_seconds() // 60) for moment in moments]
-        found = ask(f"{stamps}.map(now => offset(places.find(p => p.names.includes('{name}')), now))")
-        expect(f"logic: the time in {name}", next((str(m) for m, a, b in zip(moments, wanted, found) if a != b), "right"), "right")
-    now = int(datetime(2026, 12, 25, 22, 30, tzinfo=timezone.utc).timestamp() * 1000)
-    said = {"time in Tokyo": "07:30 tomorrow in Tokyo", "new york time": "17:30 in new york", "tijd in Londen": "22:30 in Londen", "15:00 new york": "15:00 in new york is 21:00 here",
-            "3pm in Los Angeles": "15:00 in Los Angeles is 00:00 tomorrow here", "time in nowhere": None, "3 new york": None, "real time": None, "25:00 tokyo": None}
-    for text, wanted in said.items():
-        expect(f"logic: time, {text!r}", (ask(f"time({json.dumps(text)}, {now}, 60, false)") or {}).get("name"), wanted)
-    expect("logic: with twelve hours", ask(f"time('time in tokyo', {now}, 60, true).copy"), "7:30 AM")
+# ---------------------------------------------------------------- units
+def check_units() -> None:
+    """The unit tests in dev/tests, each file by itself, so none leaves anything behind for the next."""
+    for file in sorted((HERE / "tests").glob("test_*.py")):
+        result = subprocess.run([sys.executable, str(file)], capture_output=True, text=True, encoding="utf-8")
+        if result.returncode != 0:
+            problems.append(f"units: {file.name}\n{result.stderr or result.stdout}")
 
 
 # ---------------------------------------------------------------- scripts
@@ -273,6 +142,13 @@ $k = New-Key; [void]$k.Press($win, $false, $false); $out.shifted = "$($k.Press($
 $k = New-Key; $out.typing = "$($k.Press($three, $false, $false)) $($k.Release($three))"
 $k = New-Key; [void]$k.Press($win, $false, $false); [void]$k.Press(0x4C, $true, $false); $out.afterLock = "$($k.Press($three, $false, $false)) $($k.Release($three))"
 $k = New-Key; [void]$k.Press($win, $false, $true); $out.withCtrl = "$($k.Release($win))"
+$k = New-Key; $k.Levels = $true; $out.volume = "$($k.Press(0xAF, $false, $false)) $($k.Number) $($k.Press(0xAF, $false, $false)) $($k.Release(0xAF)) $($k.Press(0xAE, $false, $false)) $($k.Number)"
+$out.mute = "$($k.Press(0xAD, $false, $false)) $($k.Number) $($k.Press(0xAD, $false, $false)) $($k.Release(0xAD)) $($k.Press(0xAD, $false, $true))"
+$k = New-Key; $k.Apps = $false; $k.Levels = $true; [void]$k.Press($win, $false, $false); $out.onlyVolume = "$($k.Press($three, $true, $false)) $($k.Release($three)) $($k.Release($win)) $($k.Press(0xAE, $false, $false))"
+$k = New-Key; $out.volumeOff = "$($k.Press(0xAF, $false, $false)) $($k.Release(0xAF))"
+$boot = [DateTime]::UtcNow.AddHours(-1); $before = $boot.AddHours(-1).ToFileTimeUtc(); $after = $boot.AddMinutes(5).ToFileTimeUtc()
+$out.inUse = "$([Win11.InUse]::Busy($after, [long]0, $boot)) $([Win11.InUse]::Busy($after, $after, $boot)) $([Win11.InUse]::Busy($before, [long]0, $boot)) $([Win11.InUse]::Busy($null, $null, $boot))"
+$out.package = [Win11.InUse]::Package('SpotifyAB.SpotifyMusic_zpdnekdrzrea0')
 $p = New-Object Win11.Patience; $t = [DateTime]::UtcNow
 $out.crashes = "$($p.Again($t)) $($p.Again($t.AddSeconds(5))) $($p.Again($t.AddSeconds(9)))"
 $p = New-Object Win11.Patience
@@ -298,6 +174,8 @@ def check_helper(powershell: str) -> None:
     wanted = {
         "tap": "Start", "combination": "Pass Pass Pass", "number": "App 3 Swallow Swallow Pass", "shifted": "Pass",
         "typing": "Pass Pass", "afterLock": "Pass Pass", "withCtrl": "Pass",
+        "volume": "Volume 1 Volume Swallow Volume -1", "mute": "Volume 0 Swallow Swallow Pass",
+        "onlyVolume": "Pass Pass Pass Volume", "volumeOff": "Pass Pass", "inUse": "True False False False", "package": "Spotify Music",
         "version": "1.12.3.0|",
         "crashes": "True True False", "crashesFarApart": "True True True",
         "line": '--a "X:\\\\my folder\\\\\\\\" "say \\"hi\\"" ""'.replace("\\\\", "\\"),
@@ -714,7 +592,7 @@ def check_shell() -> None:
                 problems.append(f"shell: in {look} the player opens {off} px beside the song")
             desk.press("MusicChip")
             wait(400)
-        for panel in ("quick", "calendar", "tray", "music", "looks"):
+        for panel in ("quick", "calendar", "tray", "music"):
             doing = f"{panel} in look {look}"
             desk.toggle(panel)
             wait(300)
@@ -857,6 +735,26 @@ def check_shell() -> None:
     expect("shell: not with only one", says("NL"), False)
     desk.undo()
     expect("shell: back to the animations from before", desk.setting("motion") != "expressive", True)
+    desk.helperSays("using microphone Discord|Zoom Meetings")
+    desk.helperSays("using webcam Zoom Meetings")
+    wait(200)
+    expect("shell: who listens", [list(value(names)) for names in value(desk.inUse())], [["Discord", "Zoom Meetings"], ["Zoom Meetings"]])
+    desk.helperSays("using microphone ")
+    desk.helperSays("using webcam ")
+    volume, step = value(desk.level())["volume"], int(desk.setting("volumeStep"))
+    desk.helperSays("volume 1")
+    wait(100)
+    expect("shell: the volume key", value(desk.level()), {"now": "volume", "volume": volume + step, "muted": False})
+    desk.helperSays("volume 0")
+    desk.helperSays("volume -1")
+    wait(100)
+    expect("shell: lower stays muted", value(desk.level()), {"now": "volume", "volume": volume, "muted": True})
+    desk.helperSays("volume 0")
+    desk.helperSays("brightness")
+    wait(100)
+    expect("shell: brightness takes its place", value(desk.level())["now"], "brightness")
+    wait(2300)
+    expect("shell: and it goes", value(desk.level())["now"], "")
     desk.helperSays("waku 1.2.0.0")
     expect("shell: a first waku is nothing to report", desk.notice(), "")
 
@@ -1010,7 +908,7 @@ def check_shell() -> None:
 
     doing = "expressive animations"
     desk.change("motion", "expressive")
-    for panel in ("start", "quick", "calendar", "music", "looks", "settings"):
+    for panel in ("start", "quick", "calendar", "music", "settings"):
         desk.toggle(panel)
         wait(700)
         for key in (Qt.Key.Key_Space, Qt.Key.Key_Space, Qt.Key.Key_Right):
@@ -1086,7 +984,7 @@ def check_shell() -> None:
 
 
 def main() -> int:
-    parts = {"lint": check_lint, "logic": check_logic, "scripts": check_scripts, "shell": check_shell}
+    parts = {"lint": check_lint, "units": check_units, "scripts": check_scripts, "shell": check_shell}
     chosen = sys.argv[1:] or list(parts)
     # The shell needs an application with windows, so that one is made before any other
     if "shell" in chosen:

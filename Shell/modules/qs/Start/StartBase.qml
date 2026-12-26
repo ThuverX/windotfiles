@@ -166,25 +166,12 @@ Flyout {
     rows.push({ text: "Uninstall", icon: "trash", action: () => settings("appsfeatures") });
     popup(item, mouse.x, mouse.y, rows, false);
   }
-  // Sign out, restart and shut down go through waku, which wants to be asked twice; the menu comes
-  // back with the row that would do it.
-  property Item _powerItem: null
+  // The way out: at the button, or over the screen, as chosen in Settings, Power and screen
   function powerMenu(item: Item): void {
-    _powerItem = item;
-    const pending = S.ControlCenter.pendingAction;
-    popup(item, item.width / 2 - 90, 0, [
-      { text: "Lock", icon: "lock", action: () => { S.ControlCenter.requestAction("lock"); Panels.closeAll(); } },
-      { text: "Sleep", icon: "sleep", action: () => { S.ControlCenter.requestAction("sleep"); Panels.closeAll(); } },
-      { text: pending === "signOut" ? "Click again to sign out" : "Sign out", icon: "signout", action: () => confirm("signOut") },
-      { text: pending === "shutdown" ? "Click again to shut down" : "Shut down", icon: "power", action: () => confirm("shutdown") },
-      { text: pending === "restart" ? "Click again to restart" : "Restart", icon: "restart", action: () => confirm("restart") }
-    ], true);
-  }
-  function confirm(id: string): void {
-    if (Controls.confirm(id))
-      Panels.closeAll();
+    if (Session.style.key === "menu" && item)
+      popup(item, item.width / 2 - 90, 0, Session.actions.map(action => ({ text: action.text, icon: action.icon, danger: action.ends, action: () => Session.run(action.id) })), true);
     else
-      powerMenu(_powerItem);
+      Session.show(screen, item ? originX + item.mapToItem(null, item.width / 2, 0).x : -1);
   }
 
   // Dragging pins into another order. A look says where the middle of a place is.

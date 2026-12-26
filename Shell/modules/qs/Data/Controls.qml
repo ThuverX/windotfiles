@@ -86,16 +86,7 @@ QtObject {
 
   function nudgeVolume(delta: int): void {
     S.AudioOutput.volume = Math.max(0, Math.min(100, S.AudioOutput.volume + (delta > 0 ? 1 : -1) * Settings.volumeStep));
-  }
-  // For what has to be clicked twice. True once it is done; a double click counts as one.
-  property double _askedAt: 0
-  function confirm(id: string): bool {
-    if (S.ControlCenter.pendingAction === id && Date.now() - _askedAt < 600)
-      return false;
-    const done = S.ControlCenter.requestAction(id);
-    if (!done)
-      _askedAt = Date.now();
-    return done;
+    Levels.show("volume");
   }
   function settings(page: string): void {
     Starter.open("ms-settings:" + page);

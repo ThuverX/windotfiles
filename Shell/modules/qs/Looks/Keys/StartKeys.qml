@@ -329,6 +329,7 @@ StartBase {
           y: 10
           icon: sw.modelData.icon
           pointSize: 13
+          color: Color.dark ? Color.text : sw.ink
           awake: sw.hovering
         }
         NText {

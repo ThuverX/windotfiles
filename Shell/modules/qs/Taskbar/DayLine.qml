@@ -22,7 +22,7 @@ Item {
   Rectangle {
     anchors.fill: parent
     height: 3
-    color: "#14ffffff"
+    color: Color.over("#14ffffff")
   }
   Rectangle {
     width: root.span(root.now)
@@ -42,7 +42,7 @@ Item {
       width: 3
       height: 7
       radius: 1.5
-      color: "#ffffff"
+      color: Color.text
     }
   }
   Rectangle {

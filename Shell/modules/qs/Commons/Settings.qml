@@ -18,7 +18,7 @@ QtObject {
   readonly property string clockLook: pick("clockLook", "")
   readonly property string trayLook: pick("trayLook", "")
   readonly property var centered: pick("centered", ({ axis: true }))    // per look of the taskbar: true, false, or as drawn
-  readonly property string theme: "dark"                                // "dark", "light" or "system"
+  readonly property string theme: pick("theme", "system")               // "dark", "light" or "system", which is that of Windows
   readonly property string accent: pick("accent", "look")               // "look", "windows", "wallpaper" or a colour
   readonly property string wallAccent: pick("wallAccent", "#9db9ff")    // the colour of the wallpaper, found by Data/WallColor
   readonly property string backing: pick("backing", "same")             // the colour behind things: a key from Color.harmonies
@@ -37,6 +37,8 @@ QtObject {
   readonly property bool allMonitors: pick("allMonitors", true)
   readonly property bool ownApps: pick("ownApps", false)                // each screen shows only its own windows
   readonly property bool previews: pick("previews", true)
+  readonly property bool levelPopup: pick("levelPopup", true)           // our own popup for volume and brightness
+  readonly property bool inUse: pick("inUse", true)                     // a dot while an app uses the microphone or camera
   readonly property bool language: pick("language", true)               // of the keyboard, with more than one
   readonly property bool pings: pick("pings", true)                     // numbers on apps with something new
   readonly property bool middleCloses: pick("middleCloses", false)
@@ -81,6 +83,7 @@ QtObject {
   readonly property bool wallLock: pick("wallLock", false)              // the lock screen too
 
   // ---- power
+  readonly property string powerMenu: pick("powerMenu", "corner")       // the style of the menu to shut down
   readonly property bool batteryNumber: pick("batteryNumber", false)    // the percentage on the taskbar
   readonly property bool batteryWarns: pick("batteryWarns", true)
   readonly property bool batterySaves: pick("batterySaves", true)       // calmer while it is not plugged in
@@ -100,11 +103,11 @@ QtObject {
   readonly property var unasked: hidden.concat(["wakuVersions"])         // `undo` and `reset` leave these alone
   // What a device can have of its own, if you want that
   readonly property var groups: [
-    { key: "sizes", text: "Sizes", sub: "Of the taskbar and of text", keys: ["size", "textScale"] },
-    { key: "looks", text: "Look and colours", sub: "Start, taskbar, clock and tray", keys: ["look", "barLook", "clockLook", "trayLook", "centered", "startMark", "accent", "backing", "backingPower", "seeThrough", "panelGap"] },
-    { key: "motion", text: "Animations", sub: "And how fast they are", keys: ["motion", "speed", "rise", "clockRolls"] },
-    { key: "bar", text: "Taskbar and quick settings", sub: "What is on them", keys: ["allMonitors", "ownApps", "previews", "pings", "middleCloses", "song", "corner", "language", "quickHidden", "quickSong"] },
-    { key: "wallpaper", text: "Wallpaper changes", sub: "By themselves, and on the lock screen", keys: ["wallEvery", "wallLock"] }
+    { key: "sizes", text: "Sizes", sub: "Taskbar size and text size", keys: ["size", "textScale"] },
+    { key: "looks", text: "Appearance and colors", sub: "Styles, colors and transparency", keys: ["look", "barLook", "clockLook", "trayLook", "centered", "startMark", "theme", "accent", "backing", "backingPower", "seeThrough", "panelGap", "powerMenu"] },
+    { key: "motion", text: "Animations", sub: "Animation level and speed", keys: ["motion", "speed", "rise", "clockRolls"] },
+    { key: "bar", text: "Taskbar and quick settings", sub: "Items, buttons and behavior", keys: ["allMonitors", "ownApps", "previews", "pings", "middleCloses", "song", "corner", "language", "inUse", "levelPopup", "quickHidden", "quickSong"] },
+    { key: "wallpaper", text: "Wallpaper", sub: "Automatic changes and lock screen", keys: ["wallEvery", "wallLock"] }
   ]
   readonly property var own: {
     const list = device.values.own;

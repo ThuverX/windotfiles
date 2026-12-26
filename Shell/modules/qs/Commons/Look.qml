@@ -126,6 +126,7 @@ QtObject {
     },
     LookSpec {
       key: "cover"
+      night: true
       label: "Cover"
       start: "Cover/StartCover.qml"
       bar: 56
@@ -279,6 +280,7 @@ QtObject {
 
   // The signs the Start button can have; Taskbar/StartMark.qml draws them.
   readonly property var marks: [
+    { key: "kade", text: "Kade" },
     { key: "logo", text: "Windows" },
     { key: "panes", text: "Panes" },
     { key: "drift", text: "Dots" },

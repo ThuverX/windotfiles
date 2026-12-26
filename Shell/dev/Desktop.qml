@@ -2,6 +2,7 @@ import QtQuick
 import waku
 import waku.services as S
 import qs.Commons
+import qs.Commons as Commons      // QtQuick has a Color of its own
 import qs.Data
 import qs.Start
 
@@ -52,6 +53,7 @@ Item {
     if (component.status !== Component.Ready)
       return component.errorString();
     component.createObject(root);
+    _whole = whole();
     return "";
   }
 
@@ -85,6 +87,47 @@ Item {
     } else if (kind === "portrait") {
       change(ScreenList.primary, { width: 720, height: 1000 });
     }
+  }
+  // Something about the PC changes while the shell runs: { volume: 3 } of "AudioOutput"
+  function become(service, values) {
+    const services = { AudioOutput: S.AudioOutput, AudioInput: S.AudioInput, AudioStreams: S.AudioStreams.streams, Network: S.Network, Bluetooth: S.Bluetooth, Media: S.Media, ControlCenter: S.ControlCenter, Notifications: S.Notifications, Wallpapers: S.Wallpapers };
+    Object.assign(services[service], values);
+  }
+  // Those that can go away, as they were at the start
+  property var _whole: null
+  function restore(service) {
+    become(service, _whole[service]);
+  }
+  function whole() {
+    const copy = (it, names) => names.reduce((all, name) => Object.assign(all, { [name]: it[name] }), {});
+    const sound = ["available", "volume", "muted", "devices", "defaultDevice"];
+    return {
+      AudioOutput: copy(S.AudioOutput, sound),
+      AudioInput: copy(S.AudioInput, sound),
+      AudioStreams: copy(S.AudioStreams.streams, ["values"]),
+      Network: copy(S.Network, ["kind", "ssid", "signalPercent", "networks", "wifiAvailable", "wifiEnabled", "vpnConnections"]),
+      Bluetooth: copy(S.Bluetooth, ["available", "radioOn", "devices", "connectedCount", "connectedNames"]),
+      Media: copy(S.Media, ["available", "title", "artist", "album", "sourceName", "thumbnailUrl", "playing", "position", "duration", "canNext", "canPrevious", "canPlayPause"])
+    };
+  }
+  function players() {
+    return Player.styles.map(style => style.key);
+  }
+  function closeAll() {
+    Panels.closeAll();
+  }
+  function powerMenuOn(number) {
+    Session.show(ScreenList.screens[number], -1);
+  }
+  function powerMenus() {
+    return Session.styles.map(style => style.key);
+  }
+  // The windows you see, but for the taskbar
+  function shown() {
+    return Desk.windows.filter(w => w.visible && w.name !== "taskbar").map(w => w.name);
+  }
+  function hidePowerMenu() {
+    Session.showing = null;
   }
   function battery(state) {
     Desk.battery = state;
@@ -222,6 +265,32 @@ Item {
   function chosen() {
     return Desk.windows.find(w => w.name === "win-start" && w.visible).chosen?.name ?? "";
   }
+  // Every text you can see: what it says, where, in which colour, and how large
+  function texts(panel) {
+    const all = [];
+    const window = panel === "" ? null : Desk.windows.find(w => w.name === "win-" + panel && w.visible);
+    function walk(item, seen, room) {
+      if (!item.visible || item.opacity === 0)
+        return;
+      if (item.clip) {
+        const at = item.mapToItem(root, 0, 0);
+        const left = Math.max(room.x, at.x), top = Math.max(room.y, at.y);
+        room = Qt.rect(left, top, Math.min(room.x + room.width, at.x + item.width) - left, Math.min(room.y + room.height, at.y + item.height) - top);
+      }
+      const now = seen * item.opacity;
+      if (item.text !== undefined && item.font !== undefined && item.color !== undefined && item.contentWidth > 0 && String(item.text).trim() !== "") {
+        const at = item.mapToItem(root, 0, 0);
+        const middle = at.y + item.height / 2;
+        if (at.x >= room.x && at.x < room.x + room.width && middle - 6 > room.y && middle + 6 < room.y + room.height)
+          all.push({ text: String(item.text), x: at.x + (item.horizontalAlignment === Text.AlignRight ? item.width - item.contentWidth : item.horizontalAlignment === Text.AlignHCenter ? (item.width - item.contentWidth) / 2 : 0), y: at.y, width: item.width, height: item.height, words: item.contentWidth, color: item.color, seen: now, icon: /fluent|mdl2/i.test(item.font.family), size: item.font.pixelSize > 0 ? item.font.pixelSize : item.font.pointSize * 1.33 });
+      }
+      for (const child of item.children)
+        walk(child, now, room);
+    }
+    if (panel === "" || window)
+      walk(window ? window.contentItem : panels, 1, Qt.rect(0, 0, root.width, root.height));
+    return all;
+  }
   function says(words) {
     return find(panels, item => item.text === words) !== null;
   }
@@ -316,6 +385,12 @@ Item {
   function change(name, value) {
     Settings.set(name, value);
   }
+  function powerMenu(screen) {
+    const menu = Desk.windows.find(w => w.name === "win-power");
+    if (screen)
+      Session.show(ScreenList.primary, 1290);
+    return { visible: menu.visible, current: menu.current };
+  }
   function toggle(panel) {
     Panels.toggle(panel, ScreenList.primary);
   }
@@ -348,6 +423,27 @@ Item {
   // What tools/helper says when a key is pressed
   function helperSays(line) {
     Desk.helper.read(line);
+  }
+  function crashHelper() {
+    Desk.helping.running = false;
+    Desk.helping.exited(1, 1);
+  }
+  function helperRuns() {
+    return Desk.helping.running;
+  }
+  function level() {
+    return { now: Levels.now, volume: S.AudioOutput.volume, muted: S.AudioOutput.muted };
+  }
+  function inUse() {
+    return [Helper.usesMic, Helper.usesCamera];
+  }
+  // What the colours come down to
+  function colors() {
+    return { accent: String(Commons.Color.accent), ink: String(Commons.Color.accentText), menu: String(Commons.Color.menuGlass) };
+  }
+  // The shades Windows keeps for dark and light mode
+  function windowsAccent(shade) {
+    Commons.Color.accentLight = Commons.Color.accentDark = shade;
   }
   function front() {
     return Desk.front;

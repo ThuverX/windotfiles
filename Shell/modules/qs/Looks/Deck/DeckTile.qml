@@ -5,7 +5,7 @@ import qs.Widgets
 // A tile of the right side. It slides in from the left, `order` steps after the first.
 NReveal {
   id: root
-  property color fill: "#12ffffff"
+  property color fill: Color.over("#12ffffff")
   default property alias inside: box.data
   dx: -26
   dy: 0

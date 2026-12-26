@@ -3,18 +3,17 @@ import QtQuick 6.10
 import qs.Commons
 import qs.Widgets
 import qs.Data
-import qs.Taskbar
 
 Page {
   Heading {
-    text: "Taskbar"
+    text: "Layout"
   }
   Option {
-    text: "Items"
-    sub: Look.bar.hug ? "This one is always centred" : "Remembered for each taskbar. Start moves along"
+    text: "Alignment"
+    sub: Look.bar.hug ? "This taskbar style is always centered" : "Saved separately for each taskbar style. Also applies to the Start menu"
     enabled: !Look.bar.hug
     NSegments {
-      model: [{ text: "Left", value: false }, { text: "Centre", value: true }]
+      model: [{ text: "Left", value: false }, { text: "Center", value: true }]
       value: Look.centered
       onPicked: value => Look.align(value)
     }
@@ -25,101 +24,64 @@ Page {
     model: [{ text: "Compact", value: -1 }, { text: "Normal", value: 0 }, { text: "Large", value: 1 }]
   }
   Switch {
-    text: "Gap under panels"
-    sub: Look.bar.key === "windows" || Style.inset > 0 ? "This taskbar always has one" : "Off: Start and the other panels stand on the taskbar"
-    enabled: !Look.bar.key === "windows" && Style.inset === 0
+    text: "Space between panels and taskbar"
+    sub: Look.bar.key === "windows" || Style.inset > 0 ? "Always on for this taskbar style" : "When off, panels are attached to the taskbar"
+    enabled: Look.bar.key !== "windows" && Style.inset === 0
     key: "panelGap"
   }
   Switch {
-    text: "Song"
-    sub: Look.bar.music ? "What is playing, next to the tray" : "Not on this taskbar"
+    text: "Media controls"
+    sub: Look.bar.music ? "Shows what is playing next to the system tray" : "Not available with this taskbar style"
     enabled: Look.bar.music
     key: "song"
   }
   Switch {
     text: "Keyboard language"
-    sub: Helper.language === "" ? "Shows once Windows has more than one" : "Now " + Helper.languageName
+    sub: Helper.language === "" ? "Shown when more than one language is installed" : "Current language: " + Helper.languageName
     key: "language"
   }
   Switch {
-    text: "Show desktop in the corner"
-    sub: "A click at the very end of the bar"
+    text: "Microphone and camera indicator"
+    sub: "Shows a dot next to the clock while an app uses them"
+    key: "inUse"
+  }
+  Switch {
+    text: "Show desktop button"
+    sub: "Select the far end of the taskbar to show the desktop"
     key: "corner"
-  }
-  Heading {
-    text: "Start button"
-  }
-  Option {
-    text: "Follow the look"
-    sub: "Each look of Start brings an icon of its own"
-    NToggle {
-      checked: Settings.startMark === "look"
-      onToggled: on => Settings.set("startMark", on ? "look" : Look.mark)
-    }
-  }
-  Grid {
-    x: -6
-    columns: 8
-    bottomPadding: 8
-    Repeater {
-      model: Look.marks
-      NPlate {
-        id: card
-        required property var modelData
-        width: 92
-        height: 84
-        radius: 8
-        active: Look.mark === modelData.key
-        onClicked: Settings.set("startMark", modelData.key)
-        StartMark {
-          anchors.horizontalCenter: parent.horizontalCenter
-          y: 30 - height / 2
-          mark: card.modelData.key
-          hot: card.hovering
-        }
-        NText {
-          y: 56
-          width: parent.width
-          text: card.modelData.text
-          pointSize: Style.fontSizeS
-          horizontalAlignment: Text.AlignHCenter
-          color: card.active ? Color.text : Color.textSecondary
-        }
-      }
-    }
   }
   Heading {
     text: "Apps"
   }
   Switch {
     text: "Window previews"
-    sub: "When you point at an open app"
+    sub: "Shown when you point at an open app"
     key: "previews"
   }
   Switch {
-    text: "Pings"
-    sub: "A number on an app with something new, a dot when it asks for attention"
+    text: "Notification badges"
+    sub: "Shows a number for new notifications, or a dot when an app needs attention"
     key: "pings"
   }
   Option {
-    text: "Middle-click on an app"
+    text: "Middle-click action"
     NSegments {
-      model: [{ text: "Opens another", value: false }, { text: "Closes it", value: true }]
+      model: [{ text: "Open new window", value: false }, { text: "Close window", value: true }]
       value: Settings.middleCloses
       onPicked: value => Settings.set("middleCloses", value)
     }
   }
   Heading {
-    text: "More than one screen"
+    text: "Multiple displays"
   }
   Switch {
-    text: "Taskbar on every screen"
-    sub: "Off: only on your main screen"
+    text: "Show taskbar on all displays"
+    sub: "When off, the taskbar is only shown on the main display"
     key: "allMonitors"
   }
   Switch {
-    text: "Only the apps of that screen"
-    sub: "Off: every bar shows every open app"
+    text: "Show only apps on the same display"
+    sub: "When off, every taskbar shows all open apps"
     key: "ownApps"
   }
 }

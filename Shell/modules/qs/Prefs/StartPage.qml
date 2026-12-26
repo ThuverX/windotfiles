@@ -7,32 +7,32 @@ import qs.Data
 Page {
   Component.onCompleted: Folders.refresh()
   Heading {
-    text: "Start"
+    text: "Start menu"
   }
   Switch {
-    text: "Windows key"
-    sub: "Opens this Start instead of Microsoft's, and Win+1 to Win+9 follow this taskbar"
+    text: "Open with the Windows key"
+    sub: "Replaces the Windows Start menu. Win+1 to Win+9 open apps on this taskbar"
     key: "winKey"
   }
   Switch {
-    text: "Recent files"
-    sub: "In Start and in search"
+    text: "Show recent files"
+    sub: "Shown in the Start menu and in search"
     key: "recommended"
   }
   Switch {
-    text: "Your phone"
-    sub: Phone.connected ? "Beside Start: " + Phone.name : "Beside Start while it is connected. Needs Phone Link, and \"Show mobile device in Start\" in Windows"
+    text: "Phone panel"
+    sub: Phone.connected ? "Connected to " + Phone.name : "Requires Phone Link, with \"Show mobile device in Start\" turned on in Windows"
     key: "phone"
   }
   Option {
     enabled: Settings.phone
-    text: "Behind your phone"
-    sub: Settings.phonePicture !== "" ? Settings.phonePicture.replace(/^.*[\\/]/, "") : "The phone's own wallpaper"
+    text: "Phone panel background"
+    sub: Settings.phonePicture !== "" ? Settings.phonePicture.replace(/^.*[\\/]/, "") : "Uses the phone's wallpaper"
     Row {
       spacing: 10
       NButton {
         visible: Settings.phonePicture !== ""
-        text: "Its own"
+        text: "Use phone wallpaper"
         onClicked: Settings.set("phonePicture", "")
       }
       NButton {
@@ -44,7 +44,7 @@ Page {
   }
   Choice {
     text: "Size"
-    sub: Look.windows ? "How many pins fit in a row" : "Only in the Windows look"
+    sub: Look.windows ? "Sets how many pinned apps fit in a row" : "Only available with the Windows style"
     enabled: Look.windows
     key: "large"
     model: [{ text: "Small", value: false }, { text: "Large", value: true }]
@@ -64,7 +64,7 @@ Page {
         spacing: 10
         NButton {
           visible: row.folder.own
-          text: "As Windows"
+          text: "Reset"
           onClicked: Folders.put(row.folder.text, "")
         }
         NButton {
@@ -85,23 +85,23 @@ Page {
     text: "Search"
   }
   Switch {
-    text: "Windows settings"
-    sub: "Pages like Bluetooth and Display"
+    text: "Include Windows settings"
+    sub: "For example Bluetooth or Display"
     key: "findSettings"
   }
   Switch {
-    text: "Folders"
+    text: "Include folders"
     key: "findFolders"
   }
   Switch {
-    text: "Files"
-    sub: "By name, everywhere Windows keeps an index"
+    text: "Include files"
+    sub: "Searches file names in locations indexed by Windows"
     key: "findFiles"
   }
   Option {
     enabled: Settings.findFiles
-    text: "Where Windows looks"
-    sub: "Another drive is often not in the index until you add it"
+    text: "Indexed locations"
+    sub: "Additional drives may need to be added"
     NButton {
       text: "Open in Windows"
       onClicked: {
@@ -111,29 +111,29 @@ Page {
     }
   }
   Switch {
-    text: "Answers"
-    sub: "Sums, units and time, like 12*8, 5 mi, 72 F or time in Tokyo"
+    text: "Calculations and conversions"
+    sub: "For example 12*8, 5 mi, 72 F or time in Tokyo"
     key: "findAnswers"
   }
   Switch {
-    text: "The web"
-    sub: "Always below everything else. Ctrl+Enter goes straight there"
+    text: "Include web results"
+    sub: "Shown below all other results. Press Ctrl+Enter to search the web directly"
     key: "findWeb"
   }
   Choice {
-    text: "Search the web with"
+    text: "Search engine"
     enabled: Settings.findWeb
     key: "web"
     model: Web.engines
   }
   Switch {
-    text: "Suggestions"
-    sub: "What you type in Start is sent to " + Web.engine.text + " for these"
+    text: "Search suggestions"
+    sub: "Sends what you type in the Start menu to " + Web.engine.text
     enabled: Settings.findWeb
     key: "webSuggest"
   }
   Option {
-    text: "Straight to a site"
-    sub: "Begin with yt, maps, w, img, gh, r or steam, as in \u201cyt lofi\u201d"
+    text: "Website shortcuts"
+    sub: "Start with yt, maps, w, img, gh, r or steam. For example: yt lofi"
   }
 }

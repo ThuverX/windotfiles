@@ -150,7 +150,7 @@ Item {
         height: here ? 72 : 46
         opacity: off < 0 ? 0.4 : here ? 1 : Math.max(0.5, 0.92 - off * 0.08)
         active: here
-        colorActive: "#1affffff"
+        colorActive: Color.over("#1affffff")
         Behavior on y {
           Glide {}
         }
@@ -201,8 +201,8 @@ Item {
         readonly property bool here: index === root.act
         width: parent.width
         height: 48
-        colorIdle: here ? Color.accent : "#12ffffff"
-        colorHover: here ? Qt.lighter(Color.accent, 1.08) : "#1fffffff"
+        colorIdle: here ? Color.accent : Color.over("#12ffffff")
+        colorHover: here ? Qt.lighter(Color.accent, 1.08) : Color.over("#1fffffff")
         onClicked: info.run()
         NIcon {
           x: 16

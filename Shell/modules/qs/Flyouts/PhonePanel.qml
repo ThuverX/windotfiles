@@ -108,11 +108,11 @@ PanelWindow {
       gradient: Gradient {
         GradientStop {
           position: 0
-          color: "#40000000"
+          color: Color.dark ? "#40000000" : "#a0ffffff"
         }
         GradientStop {
           position: 1
-          color: "#70000000"
+          color: Color.dark ? "#70000000" : "#c0ffffff"
         }
       }
     }
@@ -186,7 +186,7 @@ PanelWindow {
             width: 56
             height: 5
             radius: 3
-            color: "#40ffffff"
+            color: Color.over("#40ffffff")
             Rectangle {
               width: parent.width * Phone.battery / 100 * root.arrive
               height: parent.height
@@ -222,8 +222,8 @@ PanelWindow {
           NPlate {
             id: key
             anchors.fill: parent
-            colorIdle: "#1fffffff"
-            colorHover: "#33ffffff"
+            colorIdle: Color.over("#1fffffff")
+            colorHover: Color.over("#33ffffff")
             onClicked: root.go(way.modelData.url)
             NIcon {
               y: 12
@@ -266,7 +266,7 @@ PanelWindow {
         height: 54
         NPlate {
           anchors.fill: parent
-          colorHover: "#26ffffff"
+          colorHover: Color.over("#26ffffff")
           onClicked: root.go(event.modelData.url)
           NRounded {
             x: 10
@@ -276,7 +276,7 @@ PanelWindow {
             radius: 6
             Rectangle {
               anchors.fill: parent
-              color: "#26ffffff"
+              color: Color.over("#26ffffff")
             }
             NIcon {
               anchors.centerIn: parent

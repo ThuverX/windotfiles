@@ -48,6 +48,7 @@ QtObject {
     });
   }
   property var helper: null              // what the helper prints goes to this
+  property var helping: null             // the helper itself
   property var recent: null              // the recent files, if not the usual ones
   function recentFiles() {
     if (recent)

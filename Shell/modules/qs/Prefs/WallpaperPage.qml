@@ -22,7 +22,7 @@ Item {
         spacing: 8
         NButton {
           visible: Settings.wallFolder !== ""
-          text: "Windows' own"
+          text: "Use default"
           onClicked: Settings.set("wallFolder", "")
         }
         NButton {
@@ -33,13 +33,13 @@ Item {
       }
     }
     Choice {
-      text: "Another one by itself"
+      text: "Change automatically"
       key: "wallEvery"
-      model: [{ text: "Never", value: 0 }, { text: "10 min", value: 600 }, { text: "Hour", value: 3600 }, { text: "Day", value: 86400 }]
+      model: [{ text: "Never", value: 0 }, { text: "10 minutes", value: 600 }, { text: "Hourly", value: 3600 }, { text: "Daily", value: 86400 }]
     }
     Switch {
-      text: "On the lock screen too"
-      sub: "From the next one you pick"
+      text: "Apply to lock screen"
+      sub: "Takes effect the next time the wallpaper changes"
       key: "wallLock"
     }
     Option {
@@ -48,14 +48,14 @@ Item {
         spacing: 8
         NButton {
           enabled: Walls.pictures.length > 1
-          text: "Surprise me"
+          text: "Random"
           icon: "refresh"
           onClicked: Walls.surprise()
         }
         NButton {
           accent: true
           enabled: Walls.pictures.length + Walls.moving.length > 0
-          text: "Open the picker"
+          text: "Browse"
           icon: "picture"
           onClicked: Walls.show(Panels.screen)
         }
@@ -64,7 +64,7 @@ Item {
     Option {
       visible: Engine.available
       text: "Wallpaper Engine"
-      sub: Engine.items.length + " installed, all in the picker" + (Engine.running ? "" : ". Not running")
+      sub: Engine.items.length + " wallpapers installed" + (Engine.running ? "" : ". Not running")
       Row {
         spacing: 8
         Repeater {

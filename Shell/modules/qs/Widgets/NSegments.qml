@@ -11,7 +11,7 @@ Rectangle {
   implicitWidth: row.width + 6
   implicitHeight: 34
   radius: Style.control + 2
-  color: "#14ffffff"
+  color: Color.over("#14ffffff")
   opacity: enabled ? 1 : 0.4
   Row {
     id: row

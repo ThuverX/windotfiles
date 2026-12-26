@@ -12,7 +12,7 @@ NPlate {
   property bool on: false
   width: parent ? parent.width : 0
   height: 48
-  colorIdle: on ? "#1affffff" : "transparent"
+  colorIdle: on ? Color.over("#1affffff") : "transparent"
   NIcon {
     x: 14
     height: parent.height

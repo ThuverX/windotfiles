@@ -89,7 +89,8 @@ PanelWindow {
     NCoverWash {
       anchors.fill: parent
       visible: Look.bar.key === "cover" && Player.here
-      dim: 0.35
+      pale: !Color.dark
+      dim: pale ? 0.6 : 0.35
     }
     NAcrylic {
       anchors.fill: parent

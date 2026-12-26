@@ -16,7 +16,7 @@ from PySide6.QtGui import QGuiApplication, QWheelEvent
 from PySide6.QtTest import QTest
 
 NOISE = re.compile(r"propagateSizeHints|XDG_RUNTIME_DIR|QStandardPaths|libpng|font|Populating|dconf|occurs outside target|could not be read as|Cannot open: file:///nowhere", re.I)
-PANELS = ("start", "quick", "calendar", "tray", "music", "looks", "settings")
+PANELS = ("start", "quick", "calendar", "tray", "music", "settings")
 MOTIONS = ("off", "normal", "expressive")
 
 
@@ -53,6 +53,8 @@ def main() -> int:
     size = desk.screenSize()
     looks = desk.looks()
     looks = looks.toVariant() if hasattr(looks, "toVariant") else looks
+    menus = desk.powerMenus()
+    menus = menus.toVariant() if hasattr(menus, "toVariant") else menus
     pages = ("look", "taskbar", "start", "quick", "clock", "sound", "network", "power", "wallpaper", "system")
     styles = ("cover", "card", "record", "cassette", "poster", "display", "compact")
 
@@ -108,7 +110,7 @@ def main() -> int:
 
     def change() -> None:
         name, value = dice.choice((
-            ("look", dice.choice(looks)), ("motion", dice.choice(MOTIONS)), ("player", dice.choice(styles)), ("size", dice.choice((-1, 0, 1))),
+            ("look", dice.choice(looks)), ("motion", dice.choice(MOTIONS)), ("theme", dice.choice(("system", "light", "dark"))), ("powerMenu", dice.choice(menus)), ("player", dice.choice(styles)), ("size", dice.choice((-1, 0, 1))),
             ("textScale", dice.choice((0.92, 1, 1.1))), ("backing", dice.choice(("same", "triadic", "look", "neutral"))), ("seconds", dice.random() < 0.5),
             ("weekNumbers", dice.random() < 0.5), ("panelGap", dice.random() < 0.5), ("recommended", dice.random() < 0.5), ("large", dice.random() < 0.5),
             ("phone", dice.random() < 0.7), ("clockRolls", dice.random() < 0.5), ("song", dice.random() < 0.5), ("quickSong", dice.random() < 0.5)))

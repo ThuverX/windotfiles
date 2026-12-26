@@ -9,7 +9,7 @@ Page {
   }
   Option {
     text: "Buttons"
-    sub: "In the panel behind the network and sound icons. Filled is shown"
+    sub: "Highlighted buttons are shown in the quick settings panel"
   }
   Chips {
     key: "quickHidden"
@@ -26,8 +26,8 @@ Page {
     ])
   }
   Switch {
-    text: "Song"
-    sub: "The player at the top"
+    text: "Media controls"
+    sub: "Shown at the top of the quick settings panel"
     key: "quickSong"
   }
   Heading {
@@ -35,20 +35,20 @@ Page {
   }
   Option {
     text: "Do not disturb"
-    sub: "Windows keeps new messages quiet"
+    sub: "Turns off notification pop-ups"
     NToggle {
       checked: S.ControlCenter.dndActive
       onToggled: S.ControlCenter.toggleDnd()
     }
   }
   Switch {
-    text: "Show what messages say"
-    sub: "Off: only which app it was. The pop-ups themselves are Windows'"
+    text: "Show notification content"
+    sub: "When off, only the app name is shown. Does not affect Windows pop-ups"
     key: "noteText"
   }
   Option {
     text: S.Notifications.count === 1 ? "1 notification" : S.Notifications.count + " notifications"
-    sub: "In the panel behind the clock"
+    sub: "Shown in the calendar panel"
     NButton {
       enabled: S.Notifications.count > 0
       text: "Clear all"

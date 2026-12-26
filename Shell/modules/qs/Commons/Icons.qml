@@ -80,6 +80,7 @@ QtObject {
     "restart": "\ue777",
     "restore": "\ue72c",
     "run": "\ue756",
+    "warning": "\ue7ba",
     "speed": "\uec4a",
     "search": "\ue721",
     "send": "\ue724",

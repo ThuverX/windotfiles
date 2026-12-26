@@ -233,7 +233,7 @@ StartBase {
           anchors.centerIn: parent
           text: say.modelData.text ?? ""
           pointSize: 9.75
-          color: say.modelData.on ? Color.text : Color.textDisabled
+          color: say.modelData.on ? Color.text : Color.dark ? Color.textDisabled : Color.textTertiary
           font.strikeout: say.modelData.on === false
         }
       }

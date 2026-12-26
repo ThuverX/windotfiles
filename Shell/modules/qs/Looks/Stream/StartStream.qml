@@ -130,7 +130,7 @@ StartBase {
                 y: moment.index === 0 ? parent.height / 2 : moment.modelData.first ? -44 : 0
                 width: 2
                 height: parent.height - (moment.index === root.moments.length - 1 ? parent.height / 2 : 0) - y
-                color: "#22ffffff"
+                color: Color.over("#22ffffff")
               }
               Rectangle {
                 x: 84 - width / 2
@@ -138,7 +138,7 @@ StartBase {
                 width: row.hovering ? 12 : 8
                 height: width
                 radius: width / 2
-                color: moment.modelData.note !== undefined ? Color.accent : "#ffffff"
+                color: moment.modelData.note !== undefined ? Color.accent : Color.text
                 Behavior on width {
                   NumberAnimation {
                     duration: Style.ms(140)

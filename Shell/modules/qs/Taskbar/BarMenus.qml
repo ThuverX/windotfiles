@@ -7,16 +7,18 @@ QtObject {
   id: root
   property var screen: null
 
+  function settings(page: string): void {
+    Panels.page = page;
+    if (Panels.open !== "settings" || Panels.screen !== screen)
+      Panels.toggle("settings", screen);
+  }
   function taskbar(): var {
     return [
-      { text: "Change look", icon: "palette", action: () => Panels.toggle("looks", root.screen) },
+      { text: "Appearance settings", icon: "palette", action: () => settings("look") },
       { text: "Change wallpaper", icon: "picture", action: () => Walls.show(root.screen) },
       { separator: true },
       { text: "Task Manager", icon: "task-manager", action: () => Starter.open("taskmgr.exe") },
-      { text: "Taskbar settings", icon: "settings", action: () => {
-        Panels.page = "taskbar";
-        Panels.toggle("settings", root.screen);
-      } }
+      { text: "Taskbar settings", icon: "settings", action: () => settings("taskbar") }
     ];
   }
   // The Win+X menu

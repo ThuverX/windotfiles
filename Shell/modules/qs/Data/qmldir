@@ -14,9 +14,11 @@ singleton Pins 1.0 Pins.qml
 singleton Player 1.0 Player.qml
 singleton Power 1.0 Power.qml
 singleton Recent 1.0 Recent.qml
+singleton Session 1.0 Session.qml
 singleton Starter 1.0 Starter.qml
 singleton TaskPins 1.0 TaskPins.qml
 singleton Version 1.0 Version.qml
 singleton WallColor 1.0 WallColor.qml
 singleton Walls 1.0 Walls.qml
 singleton Web 1.0 Web.qml
+singleton Levels 1.0 Levels.qml

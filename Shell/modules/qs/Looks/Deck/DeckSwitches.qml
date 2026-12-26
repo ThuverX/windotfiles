@@ -25,9 +25,9 @@ Row {
         id: face
         anchors.fill: parent
         radius: Style.control
-        colorIdle: tile.lit ? Color.accent : "#12ffffff"
-        colorHover: tile.lit ? Qt.lighter(Color.accent, 1.12) : "#1fffffff"
-        colorPressed: tile.lit ? Qt.darker(Color.accent, 1.15) : "#0dffffff"
+        colorIdle: tile.lit ? Color.accent : Color.over("#12ffffff")
+        colorHover: tile.lit ? Qt.lighter(Color.accent, 1.12) : Color.over("#1fffffff")
+        colorPressed: tile.lit ? Qt.darker(Color.accent, 1.15) : Color.over("#0dffffff")
         onClicked: Controls.toggle(tile.modelData.id)
         onRightClicked: mouse => root.start.switchMenu(tile.modelData.id, face, mouse)
         NIcon {

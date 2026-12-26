@@ -46,7 +46,7 @@ def main() -> int:
         return 1
     if len(sys.argv) > 1:
         view.rootObject().setLook(sys.argv[1])
-    view.setTitle("win11 on the desk")
+    view.setTitle("Kade on the desk")
     view.setResizeMode(QQuickView.ResizeMode.SizeViewToRootObject)
     view.show()
     return app.exec()

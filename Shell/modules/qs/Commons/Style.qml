@@ -54,8 +54,9 @@ QtObject {
   }
 
   // How much tint goes over the blur: as the look drew it at 0.5, solid at 0, clearest at 1.
+  // Light glass needs a little more, or what is dark behind it makes it grey.
   function tint(drawn: real): real {
-    const g = Settings.seeThrough;
-    return g <= 0.5 ? 1 - (1 - drawn) * g * 2 : drawn * (1 - (g - 0.5) * 1.3);
+    const g = Settings.seeThrough, solid = Color.dark ? drawn : drawn + (1 - drawn) * 0.4;
+    return g <= 0.5 ? 1 - (1 - solid) * g * 2 : solid * (1 - (g - 0.5) * 1.3);
   }
 }

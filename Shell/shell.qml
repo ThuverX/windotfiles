@@ -6,6 +6,7 @@ import waku.services as S
 import qs.Commons
 import qs.Flyouts
 import qs.Data
+import qs.PowerMenu
 import qs.Prefs
 import Quickshell.Wayland
 import qs.Start
@@ -52,14 +53,15 @@ ShellRoot {
       Panels.closeAll()
   }
   MusicFlyout {}
-  LooksFlyout {}
   SettingsFlyout {}
   WallPicker {}
+  PowerMenu {}
   IdleInhibitor {
     enabled: Controls.awake
   }
   QuickSettings {}
   NoticeWindow {}
+  LevelWindow {}
   CalendarFlyout {}
   TrayFlyout {
     centre: shell.primaryBar ? shell.primaryBar.chevronCentre : 0
@@ -110,6 +112,7 @@ ShellRoot {
   Connections {
     target: Helper
     function onStartPressed(): void {
+      Session.showing = null;
       Panels.flip("start", ScreenList.primary);
     }
   }

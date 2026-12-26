@@ -20,7 +20,7 @@ Item {
       y: root.height / 2 + 13
       width: 1
       height: index % 5 === 0 ? 7 : 4
-      color: index % 5 === 0 ? "#80ffffff" : "#38ffffff"
+      color: index % 5 === 0 ? Color.over("#80ffffff") : Color.over("#38ffffff")
     }
   }
   Rectangle {

@@ -8,6 +8,7 @@ import qs.Commons
 Item {
   id: root
   property real dim: 0.45
+  property bool pale: false              // lightened instead, for dark words
   clip: true
   readonly property string source: S.Media.thumbnailUrl
   property string before: ""             // the cover it comes from
@@ -54,6 +55,6 @@ Item {
   }
   Rectangle {
     anchors.fill: parent
-    color: Qt.rgba(0, 0, 0, root.dim)
+    color: root.pale ? Qt.rgba(1, 1, 1, root.dim) : Qt.rgba(0, 0, 0, root.dim)
   }
 }

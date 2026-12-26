@@ -8,6 +8,7 @@ QtObject {
   property bool running: false
   property QtObject stdout: null
   property bool stdinEnabled: false
+  signal exited(int exitCode, int exitStatus)
   onRunningChanged: start()
   Component.onCompleted: start()
   // Only the search for files is told something
@@ -21,9 +22,10 @@ QtObject {
     if (stdinEnabled)
       return;
     // The helper stays and talks when something happens
-    if (running && command[1] === "attend")
+    if (running && command[1] === "attend") {
       Desk.helper = stdout;
-    else if (running)
+      Desk.helping = root;
+    } else if (running)
       Qt.callLater(finish);
   }
   function finish() {

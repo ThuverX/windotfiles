@@ -1,6 +1,5 @@
 pragma ComponentBehavior: Bound
 import QtQuick 6.10
-import waku.services as S
 import qs.Commons
 import qs.Widgets
 import qs.Data
@@ -42,10 +41,9 @@ StartBase {
     const out = [{
       text: "System", icon: "power", items: Controls.toggles.map(t => ({ text: t.text, sub: t.on ? "On" : "Off", icon: t.icon, id: t.id, run: () => Controls.toggle(t.id) })).concat([
         { text: "Settings", sub: "", icon: "settings", run: () => settings("") },
-        { text: "Lock", sub: "", icon: "lock", run: () => { S.ControlCenter.requestAction("lock"); Panels.closeAll(); } },
-        { text: "Sleep", sub: "", icon: "sleep", run: () => { S.ControlCenter.requestAction("sleep"); Panels.closeAll(); } },
-        { text: "Restart", sub: S.ControlCenter.pendingAction === "restart" ? "Again to confirm" : "", icon: "restart", run: () => ask("restart") },
-        { text: "Shut down", sub: S.ControlCenter.pendingAction === "shutdown" ? "Again to confirm" : "", icon: "power", run: () => ask("shutdown") }
+        { text: "Lock", sub: "", icon: "lock", run: () => Session.run("lock") },
+        { text: "Sleep", sub: "", icon: "sleep", run: () => Session.run("sleep") },
+        { text: "Shut down or restart", sub: "", icon: "power", run: () => powerMenu(null) }
       ])
     }, { text: "Pinned", icon: "pin", items: Pins.apps.map(app => Object.assign({ pin: true }, appItem(app))) }];
     if (Recent.files.length > 0)
@@ -57,10 +55,6 @@ StartBase {
   }
   readonly property var items: groups.length > column ? groups[column].items : []
 
-  function ask(id: string): void {
-    if (Controls.confirm(id))
-      Panels.closeAll();
-  }
   function goTo(i: int): void {
     const next = Object.assign({}, places);
     next[column] = Math.max(0, Math.min(items.length - 1, i));
@@ -167,7 +161,7 @@ StartBase {
           height: here ? 68 : 48
           opacity: off < 0 ? 0.35 : here ? 1 : Math.max(0.5, 0.9 - off * 0.08)
           active: here
-          colorActive: "#1affffff"
+          colorActive: Color.over("#1affffff")
           Behavior on y {
             NumberAnimation {
               duration: Style.ms(200)

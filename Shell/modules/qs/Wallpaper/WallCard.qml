@@ -55,6 +55,7 @@ Item {
       active: root.plays
       sourceComponent: AnimatedImage {
         source: Walls.url(root.wall.picture)
+        playing: visible                 // or it goes on while the picker is closed
         cache: false
         fillMode: Image.PreserveAspectCrop
       }

@@ -2,9 +2,6 @@ pragma ComponentBehavior: Bound
 import QtQuick 6.10
 import waku.services as S
 import qs.Commons
-import qs.Data
-import qs.Flyouts
-import qs.Widgets
 
 Page {
   id: root
@@ -23,7 +20,7 @@ Page {
         text: modelData.name
         on: modelData.id === list.sound.defaultDevice
         sub: on ? "In use" : ""
-        does: on ? "" : "Use this one"
+        does: on ? "" : "Select"
         onClicked: if (!on)
           list.sound.setDefaultDevice(modelData.id)
       }
@@ -72,37 +69,16 @@ Page {
     }
   }
   Heading {
-    text: "Music panel"
+    text: "Volume control"
   }
-  NText {
-    bottomPadding: 8
-    text: "What opens when you click the song on the taskbar"
-    pointSize: Style.fontSizeS
-    color: Color.textSecondary
-  }
-  Grid {
-    x: -6
-    columns: 4
-    bottomPadding: 8
-    Repeater {
-      model: Player.styles
-      PictureCard {
-        required property var modelData
-        width: 183
-        margin: 6
-        picture: "players/" + modelData.key
-        text: modelData.text
-        mine: modelData.key === Player.style.key
-        onClicked: Settings.set("player", modelData.key)
-      }
-    }
-  }
-  Heading {
-    text: "Scrolling"
+  Switch {
+    text: "Volume and brightness popup"
+    sub: "When off, Windows shows its own"
+    key: "levelPopup"
   }
   Choice {
-    text: "One step of the wheel"
-    sub: "On the song, or the network and sound icons"
+    text: "Volume step"
+    sub: Settings.levelPopup ? "Applies to the volume keys, and when you scroll over the system icons" : "Applies when you scroll over the media controls or the system icons"
     key: "volumeStep"
     model: [{ text: "1%", value: 1 }, { text: "2%", value: 2 }, { text: "5%", value: 5 }, { text: "10%", value: 10 }]
   }

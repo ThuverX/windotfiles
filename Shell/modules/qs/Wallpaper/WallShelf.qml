@@ -180,7 +180,7 @@ Item {
       height: Math.max(36, parent.height * root.rowsShown / Math.max(root.rowsShown, root.rows))
       y: (parent.height - height) * root.scroll / Math.max(1, root.scrollMax)
       radius: width / 2
-      color: "#b0ffffff"
+      color: Color.over("#b0ffffff")
     }
   }
 }

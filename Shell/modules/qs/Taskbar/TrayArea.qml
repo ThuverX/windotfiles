@@ -145,6 +145,41 @@ Row {
     }
   }
 
+  // An app uses the microphone or the camera
+  NPlate {
+    id: inUse
+    readonly property bool mic: Helper.usesMic.length > 0
+    readonly property bool camera: Helper.usesCamera.length > 0
+    visible: root.full && Settings.inUse && (mic || camera)
+    anchors.verticalCenter: parent.verticalCenter
+    width: dots.width + 14
+    height: Style.taskbarButton
+    colorHover: Color.plateHover
+    colorPressed: Color.platePressed
+    onClicked: Controls.goTo(camera ? "privacy-webcam" : "privacy-microphone")
+    component Dot: Rectangle {
+      width: 7
+      height: 7
+      radius: 3.5
+    }
+    Row {
+      id: dots
+      anchors.centerIn: parent
+      spacing: 4
+      Dot {
+        visible: inUse.mic
+        color: Color.listening
+      }
+      Dot {
+        visible: inUse.camera
+        color: Color.watching
+      }
+    }
+    Tooltip {
+      text: (inUse.mic ? ["Microphone in use by " + Helper.usesMic.join(", ")] : []).concat(inUse.camera ? ["Camera in use by " + Helper.usesCamera.join(", ")] : []).join("\n")
+    }
+  }
+
   NPlate {
     id: clockPlate
     anchors.verticalCenter: parent.verticalCenter

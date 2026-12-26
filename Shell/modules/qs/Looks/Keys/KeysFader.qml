@@ -19,7 +19,7 @@ Item {
     text: root.name
     family: "Shell Mono"
     pointSize: 7.5
-    color: "#a49e92"
+    color: Color.dark ? "#a49e92" : "#6b665c"
   }
   Repeater {
     model: 11

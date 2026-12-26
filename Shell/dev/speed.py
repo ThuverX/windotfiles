@@ -14,7 +14,7 @@ import desk as desk_module
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtTest import QTest
 
-PANELS = ("quick", "calendar", "tray", "music", "looks", "settings")
+PANELS = ("quick", "calendar", "tray", "music", "settings")
 
 
 def main() -> int:
